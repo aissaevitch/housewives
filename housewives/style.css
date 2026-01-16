@@ -1,0 +1,190 @@
+/* ===== Text Styling ===== */
+h3 {
+  font-family: Lato, sans-serif;
+  font-size: 1.2rem;
+}
+
+p {
+  font-family: Lato, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* ===== Mapbox Popup ===== */
+.my-popup .mapboxgl-popup-content {
+  background-color: rgba(75, 0, 130, 0.95) !important;
+  border-top: 2px solid white !important;
+  font: Lato, sans-serif;
+  color: white !important;
+  width: 90vw !important;
+  max-width: 300px !important;
+  max-height: 50vh !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+  font-size: 2rem !important;
+}
+
+.my-popup .mapboxgl-popup-content .dropdown-content {
+  max-height: 150px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 6px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  background-color: rgba(60, 0, 110, 0.95);
+  -webkit-overflow-scrolling: touch;
+}
+
+.my-popup .dropdown-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.my-popup .dropdown-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.6);
+  border-radius: 4px;
+}
+
+.my-popup .mapboxgl-popup-tip {
+  border-top-color: rgba(211, 211, 211, 0.9) !important;
+}
+
+.my-popup .mapboxgl-popup-content a {
+  color: white;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+/* ===== Force sans-serif for dropdowns ===== */
+select,
+select option,
+#criminalSelect,
+#civilSelect {
+  font-family: Lato, sans-serif !important;
+  font-size: 1rem; /* adjust if needed */
+}
+
+/* ===== Bottom City Buttons ===== */
+#city-buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  gap: 8px;
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+  z-index: 9999;
+  -webkit-overflow-scrolling: touch;
+}
+
+#city-buttons button {
+  padding: 8px 14px;
+  border: 2px solid #fff;
+  border-radius: 24px;
+  background-color: #6a0dad;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+#city-buttons button:hover,
+#city-buttons button:active {
+  background-color: #4b0082;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+#fullscreen-popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+}
+
+/* ===== Responsive Fullscreen Popup ===== */
+
+/* Default: desktop / larger screens */
+.popup-sheet {
+  width: 95%;
+  max-width: 500px;
+  max-height: 90vh;
+  background: rgba(75,0,130,0.98);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Close button default size */
+.popup-sheet .close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1.6rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== Mobile / small screens ===== */
+@media (max-width: 600px) {
+  #fullscreen-popup {
+    align-items: stretch;      /* stretch vertically */
+    justify-content: stretch;  /* stretch horizontally */
+    padding: 0;
+  }
+
+  .popup-sheet {
+    width: 100% !important;     /* full width */
+    height: 100% !important;    /* full height */
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important; /* remove rounded corners */
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  /* Bigger, easier-to-tap close button */
+  .popup-sheet .close-btn {
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+  }
+
+  /* Make dropdowns slightly larger for touch screens */
+  #criminalSelect,
+  #civilSelect {
+    font-size: 1rem !important;
+  }
+
+  /* Optional: adjust h3 font size for mobile */
+  .popup-sheet h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===== Force sans-serif font throughout popup ===== */
+.popup-sheet,
+.popup-sheet * {
+  font-family: Lato, sans-serif !important;
+}
+
+.popup-sheet select,
+.popup-sheet select option {
+  font-family: Lato, sans-serif !important;
+}
